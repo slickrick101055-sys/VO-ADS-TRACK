@@ -7,7 +7,7 @@ from datetime import datetime
 # ── Config ────────────────────────────────────────────────────────────────────
 TOKEN = os.getenv("DISCORD_TOKEN")   # set this as an env variable, never hardcode
 PREFIX = "!"
-DATA_FILE = "/app/data/ads_data.json"
+DATA_FILE = "/data/ads_data.json"
 
 CITIES = [
     "malmö",
