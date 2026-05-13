@@ -7,7 +7,7 @@ from datetime import datetime
 # ── Config ────────────────────────────────────────────────────────────────────
 TOKEN = os.getenv("DISCORD_TOKEN")   # set this as an env variable, never hardcode
 PREFIX = "!"
-DATA_FILE = "ads_data.json"
+DATA_FILE = "/app/data/ads_data.json"
 
 CITIES = [
     "malmö",
@@ -31,6 +31,7 @@ def load_data() -> dict:
     }
 
 def save_data(data: dict) -> None:
+    os.makedirs(os.path.dirname(DATA_FILE), exist_ok=True)
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
